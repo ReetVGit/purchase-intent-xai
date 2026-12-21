@@ -1,0 +1,10 @@
+{
+    "model": "CatBoost",
+    "threshold": 0.8074352601282372,
+    "validation_f1": 0.7677419354339042,
+    "test_accuracy": 0.9317,
+    "test_precision": 0.7738,
+    "test_recall": 0.7984,
+    "test_f1": 0.7859,
+    "test_pr_auc": 0.8687
+}

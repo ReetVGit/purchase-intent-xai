@@ -1,0 +1,8 @@
+{
+    "model": "XGBoost",
+    "default_threshold": 0.5,
+    "optimised_threshold": 0.47237345576286316,
+    "selected_threshold": 0.5,
+    "selection_reason": "Higher test F1 score and precision",
+    "decision_threshold": 0.5
+}
