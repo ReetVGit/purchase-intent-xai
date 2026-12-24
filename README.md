@@ -1,38 +1,78 @@
 # E-Commerce Purchase Intent Prediction with Explainable AI
 
-## Project Overview
 An end-to-end machine learning project that predicts whether an e-commerce website visitor is likely to make a purchase based on browsing behaviour.
 
-The project combines machine learning, explainable AI, REST API development, and interactive business analytics.
+The project combines data analysis, machine learning, explainable AI, REST API development, interactive dashboards, experiment tracking, and Docker containerization.
 
-## Business Objective
-Help e-commerce businesses understand customer purchase intent, identify high-potential visitors, and make more informed marketing and customer-engagement decisions.
+## 1. Business Problem
 
-## Key Features
-- Exploratory Data Analysis (EDA)
-- Data preprocessing and feature engineering
-- Six machine learning algorithms compared
-- Stratified cross-validation and hyperparameter tuning
-- CatBoost final model selection
-- SHAP global and individual explanations
-- LIME individual customer explanations
-- FastAPI prediction service
-- Interactive Streamlit dashboard
-- Customer behaviour and conversion analysis
+E-commerce businesses receive thousands of website visits, but not every visitor makes a purchase.
 
-## Technology Stack
-- Python
-- Pandas, NumPy
-- Scikit-learn
-- XGBoost, LightGBM, CatBoost
-- SHAP, LIME
-- FastAPI, Uvicorn
-- Streamlit, Plotly
-- Jupyter Notebook
-- Git and GitHub
+The objective of this project is to identify visitors with a higher likelihood of purchasing so businesses can better understand customer behaviour and make informed marketing and engagement decisions.
 
-## Model Performance
-Selected model: CatBoost
+## 2. Project Objectives
+
+- Analyse website visitor behaviour and conversion patterns.
+- Identify important factors influencing purchase decisions.
+- Build and compare multiple machine learning models.
+- Predict purchase intent for new website sessions.
+- Explain predictions using SHAP and LIME.
+- Present insights through an interactive dashboard.
+- Expose predictions through a REST API.
+
+## 3. Dataset
+
+The project uses an e-commerce website sessions dataset.
+
+- Total records: 12,000
+- Target variable: `Converted`
+- Features include browsing activity, page duration, bounce rates, exit rates, visitor type, traffic source, and other session characteristics.
+
+The dataset and data dictionary are included in the GitHub repository under `dataset/`.
+
+## 4. Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data Analysis | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn, XGBoost, LightGBM, CatBoost |
+| Explainable AI | SHAP, LIME |
+| API | FastAPI, Uvicorn |
+| Dashboard | Streamlit |
+| Experiment Tracking | MLflow |
+| Deployment | Docker, Docker Compose |
+| Testing | Pytest |
+| Version Control | Git, GitHub |
+
+## 5. Machine Learning Workflow
+
+1. Exploratory Data Analysis
+2. Data cleaning and preprocessing
+3. Feature engineering
+4. Feature selection and importance analysis
+5. Model training and comparison
+6. Stratified cross-validation
+7. Hyperparameter tuning
+8. Decision threshold selection
+9. Model evaluation
+10. Model explainability
+
+### Models Compared
+
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- XGBoost
+- LightGBM
+- CatBoost
+
+CatBoost was selected as the final model based on its validation and test performance.
+
+## 6. Final Model Performance
+
+Selected model: **CatBoost**
 
 | Metric | Test Score |
 |---|---:|
@@ -42,50 +82,172 @@ Selected model: CatBoost
 | F1 Score | 78.59% |
 | PR-AUC | 86.87% |
 
-Decision threshold: 80.74%
+Selected decision threshold: **0.8074 (80.74%)**
 
-## Project Structure
-- `app/` — FastAPI application
-- `dashboard/` — Streamlit dashboard
-- `dataset/` — Local dataset files (not included in GitHub)
-- `docs/` — Project documentation
-- `models/` — Saved model artifacts (not included in GitHub)
-- `notebooks/` — Analysis and model development
-- `reports/` — Project reports
-- `src/` — Source code
-- `tests/` — Testing
+The decision threshold is the probability cutoff used to classify a session as a potential buyer. It is not the model's accuracy.
 
-## Explainable AI
-SHAP is used to understand global feature importance and individual predictions. LIME provides additional local explanations for individual customer sessions.
+## 7. Explainable AI
 
-## Running the Project
-Install dependencies:
+Two explainability techniques are implemented:
+
+**SHAP**
+- Global feature importance
+- Individual prediction explanations
+- Identification of behaviours influencing purchase predictions
+
+**LIME**
+- Local explanations for individual customer sessions
+- Understanding why a particular prediction was generated
+
+## 8. Interactive Streamlit Dashboard
+
+The dashboard contains six sections:
+
+1. Project Overview
+2. Live Session Prediction
+3. Funnel and Cohort Analytics
+4. Model Performance
+5. Performance Metrics
+6. Explainability
+
+It provides interactive visualizations and allows users to explore purchase predictions and model explanations.
+
+## 9. FastAPI Prediction Service
+
+The FastAPI application provides:
+
+| Endpoint | Purpose |
+|---|---|
+| GET `/health` | Check API health |
+| POST `/predict` | Predict purchase intent |
+| GET `/docs` | Interactive API documentation |
+
+The API uses the saved preprocessing and CatBoost pipeline.
+
+## 10. MLflow Experiment Tracking
+
+MLflow is used to:
+- Track the final model run.
+- Log model parameters and evaluation metrics.
+- Log the fitted preprocessing and prediction pipeline.
+- Register the CatBoost model.
+
+Registered model: `Ecommerce_Purchase_Intent_CatBoost`
+
+## 11. Docker Deployment
+
+The project includes separate Dockerfiles for the API and dashboard, along with Docker Compose.
+
+### Run the application
+
+Install and start Docker Desktop, then run:
+
+```bash
+docker compose up -d --build
+```
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+Access the applications:
+
+- Dashboard: http://localhost:8501
+- API: http://localhost:8000
+- API documentation: http://localhost:8000/docs
+
+Stop the containers:
+
+```bash
+docker compose down
+```
+
+## 12. Run Locally Without Docker
+
+Create and activate a virtual environment, then install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the API:
+Start the API:
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Run the dashboard in a separate terminal:
+Start the dashboard in a separate terminal:
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-The API documentation is available at:
+The dashboard uses the local API URL by default.
 
-`http://127.0.0.1:8000/docs`
+## 13. Testing
 
-The dashboard is available at:
+API tests are available in the `tests/` directory.
 
-`http://localhost:8501`
+Run:
 
-**Note:** The dataset and trained model artifacts are excluded from the public repository. Local setup requires the appropriate dataset and model files.
+```bash
+python3 -m pytest -v
+```
 
-## Disclaimer
-This project is for educational and analytical purposes. Predictions are decision-support estimates and should not be treated as guarantees of customer behaviour.
+The current API test suite contains three passing tests covering:
+
+- API health check
+- Valid purchase prediction
+- Rejection of invalid input
+
+## 14. Project Structure
+
+```text
+purchase-intent-xai/
+│
+├── app/                       # FastAPI application
+├── dashboard/                 # Streamlit dashboard
+├── dataset/                   # Dataset and data dictionary
+├── docs/                      # Documentation
+├── models/                    # Saved model artifacts
+├── notebooks/                 # Data analysis and ML notebooks
+├── reports/                   # Project reports
+├── scripts/                   # MLflow logging scripts
+├── src/                       # Supporting source code
+├── tests/                     # API tests
+│
+├── Dockerfile.api
+├── Dockerfile.dashboard
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-api.txt
+├── requirements-dashboard.txt
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
+
+## 15. Business Recommendations
+
+Potential business applications include:
+
+- Identify high-intent website sessions.
+- Understand browsing behaviours associated with conversion.
+- Analyse customer journeys and conversion patterns.
+- Support targeted marketing and customer engagement.
+- Use model explanations to understand factors influencing predictions.
+
+These predictions are decision-support estimates and should be evaluated alongside actual business outcomes.
+
+## 16. Future Improvements
+
+- Automated model monitoring
+- Cloud deployment on AWS
+- Continuous integration and deployment
+- Model performance monitoring over time
+
+## 17. Disclaimer
+
+This project is developed for educational and analytical purposes. Predictions are estimates and do not guarantee customer purchasing behaviour.
