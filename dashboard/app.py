@@ -1,4 +1,5 @@
 from lime.lime_tabular import LimeTabularExplainer
+import os
 import requests
 import streamlit as st
 import pandas as pd
@@ -30,12 +31,15 @@ st.divider()
 # Navigation
 st.sidebar.title("Navigation")
 
+
 page = st.sidebar.radio(
     "Choose a section:",
     [
         "Overview",
         "Live Session Prediction",
+        "Funnel & Cohort Analytics",
         "Model Performance",
+        "Performance Metrics",
         "Explainability"
     ]
 )
@@ -133,6 +137,11 @@ if page == "Overview":
 
     st.plotly_chart(fig3, use_container_width=True)
     st.divider()
+
+
+elif page == "Funnel & Cohort Analytics":
+    st.header("Funnel & Cohort Analytics")
+    st.write("Explore customer browsing behaviour and conversion patterns.")
 
     # 4. Browsing engagement analysis
     st.header("4. Customer Browsing Funnel")
@@ -375,7 +384,7 @@ elif page == "Live Session Prediction":
 
         try:
             response = requests.post(
-                "http://127.0.0.1:8000/predict",
+                f"{os.getenv('API_URL', 'http://127.0.0.1:8000')}/predict",
                 json=input_data,
                 timeout=30
             )
@@ -585,6 +594,57 @@ elif page == "Model Performance":
         "CatBoost was selected because it achieved the strongest "
         "cross-validation PR-AUC among the six models and performed "
         "strongly on the final test evaluation."
+    )
+elif page == "Performance Metrics":
+
+    st.header("📊 Final Model Performance Metrics")
+
+    st.write(
+        "Detailed evaluation of the selected CatBoost model "
+        "on the test dataset."
+    )
+
+    # Final test-set metrics
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Accuracy", "93.17%")
+    col2.metric("Precision", "77.38%")
+    col3.metric("Recall", "79.84%")
+
+    col4, col5, col6 = st.columns(3)
+
+    col4.metric("F1 Score", "78.59%")
+    col5.metric("ROC-AUC", "97.26%")
+    col6.metric("PR-AUC", "86.87%")
+
+    st.divider()
+
+    st.subheader("Confusion Matrix")
+
+    confusion_matrix = pd.DataFrame(
+        [[1935, 88], [76, 301]],
+        index=["Actual Non-Buyer", "Actual Buyer"],
+        columns=["Predicted Non-Buyer", "Predicted Buyer"]
+    )
+
+    fig_cm = px.imshow(
+        confusion_matrix,
+        text_auto=True,
+        aspect="auto",
+        color_continuous_scale="Blues",
+        title="CatBoost Confusion Matrix"
+    )
+
+    st.plotly_chart(fig_cm, use_container_width=True)
+
+    st.write(
+        "**Selected decision threshold:** 80.74%"
+    )
+
+    st.caption(
+        "The threshold was selected using validation data. "
+        "The confusion matrix and metrics shown here are from "
+        "the final test-set evaluation."
     )
 
 elif page == "Explainability":

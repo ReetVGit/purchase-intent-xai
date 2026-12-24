@@ -1,0 +1,10 @@
+streamlit
+plotly
+pandas
+numpy
+requests
+scikit-learn
+catboost
+shap
+lime
+joblib
