@@ -45,3 +45,44 @@ The dashboard communicates with the API using the Docker service name.
 ### 6. Experiment Tracking
 
 MLflow records the final CatBoost model parameters, metrics, and registered model version.
+
+
+## 7. System Architecture Diagram
+
+
+
+## 7. System Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Dashboard]
+    B --> C[FastAPI Prediction API]
+    C --> D[Pydantic Validation]
+    D --> E[Saved Preprocessing Pipeline]
+    E --> F[CatBoost Model]
+    F --> G[SHAP Explanation]
+    G --> H[Prediction Response]
+    H --> B
+    B --> I[Display Results]
+    J[MLflow Tracking] --> F
+    K[Training Notebooks] --> F
+```
+
+## 8. Prediction Workflow Diagram
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Enter Visitor Session Data]
+    B --> C[Submit Prediction Request]
+    C --> D[FastAPI Receives Request]
+    D --> E{Input Valid?}
+    E -- No --> F[Return Validation Error]
+    F --> Z([End])
+    E -- Yes --> G[Apply Saved Preprocessing]
+    G --> H[CatBoost Predicts Purchase Intent]
+    H --> I[Calculate Prediction Probability]
+    I --> J[Generate SHAP Explanation]
+    J --> K[Return Prediction and Explanation]
+    K --> L[Display Result in Dashboard]
+    L --> Z
+```
