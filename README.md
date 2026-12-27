@@ -84,7 +84,7 @@ Selected model: **CatBoost**
 
 Selected decision threshold: **0.8074 (80.74%)**
 
-The decision threshold is the probability cutoff used to classify a session as a potential buyer. It is not the model's accuracy.
+The threshold was selected using validation-set F1-score optimization. It is the probability cutoff used to classify a session as a potential buyer, not the model's accuracy. A business-value-based threshold would require actual business cost and benefit assumptions and remains a future improvement.
 
 ## 7. Explainable AI
 
@@ -196,11 +196,16 @@ Run:
 python3 -m pytest -v
 ```
 
-The current API test suite contains three passing tests covering:
+The automated test suite currently contains eight passing tests covering:
 
 - API health check
 - Valid purchase prediction
 - Rejection of invalid input
+- Successful dataset loading
+- Dataset schema validation
+- Missing-column detection
+- Missing-value detection
+- Missing dataset file handling
 
 ## 14. Project Structure
 
@@ -229,7 +234,15 @@ purchase-intent-xai/
 └── README.md
 ```
 
-## 15. Business Recommendations
+## 15. Project Documentation
+
+- [Architecture](docs/architecture.md)
+- [Installation Guide](docs/installation_guide.md)
+- [User Guide](docs/user_guide.md)
+- [Model Card](docs/model_card.md)
+- [AWS Deployment Guide](docs/aws_deployment.md)
+
+## 16. Business Recommendations
 
 Potential business applications include:
 
@@ -241,13 +254,25 @@ Potential business applications include:
 
 These predictions are decision-support estimates and should be evaluated alongside actual business outcomes.
 
-## 16. Future Improvements
+## 17. Continuous Integration
+
+GitHub Actions automatically runs the following checks when code is pushed to the repository:
+
+- Automated pytest test suite
+- Black formatting verification
+- Ruff code-quality checks
+- API Docker image build
+- Dashboard Docker image build
+
+Workflow configuration: `.github/workflows/tests.yml`.
+
+## 18. Future Improvements
 
 - Automated model monitoring
 - Cloud deployment on AWS
 - Continuous integration and deployment
 - Model performance monitoring over time
 
-## 17. Disclaimer
+## 19. Disclaimer
 
 This project is developed for educational and analytical purposes. Predictions are estimates and do not guarantee customer purchasing behaviour.
