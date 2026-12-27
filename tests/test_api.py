@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from app.main import app
 
 client = TestClient(app)
@@ -21,7 +22,7 @@ VALID_SESSION = {
     "Region": 1,
     "TrafficType": 6,
     "VisitorType": "Returning_Visitor",
-    "Weekend": False
+    "Weekend": False,
 }
 
 
