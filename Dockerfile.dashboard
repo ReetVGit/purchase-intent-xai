@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY dashboard/ ./dashboard/
 COPY models/ ./models/
 COPY dataset/ ./dataset/
+COPY src/ ./src/
 
 EXPOSE 8501
 

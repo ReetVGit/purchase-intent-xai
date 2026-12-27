@@ -8,6 +8,7 @@ import joblib
 from catboost import Pool
 import plotly.express as px
 from pathlib import Path
+from src.data_loader import load_data
 
 # Page settings
 st.set_page_config(
@@ -20,7 +21,7 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_PATH = BASE_DIR / "dataset" / "ecommerce_sessions.csv"
 
-df = pd.read_csv(DATA_PATH)
+df = load_data(DATA_PATH)
 
 # Dashboard heading
 st.title("🛒 E-Commerce Purchase Intent Analytics")
