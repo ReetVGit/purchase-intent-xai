@@ -276,3 +276,11 @@ Workflow configuration: `.github/workflows/tests.yml`.
 ## 19. Disclaimer
 
 This project is developed for educational and analytical purposes. Predictions are estimates and do not guarantee customer purchasing behaviour.
+
+## 20. Project Demonstration
+
+Watch the complete walkthrough of the E-Commerce Purchase Intent Prediction project.
+
+[![Watch Project Demo](https://img.youtube.com/vi/iv6oOf86VMU/hqdefault.jpg)](https://youtu.be/iv6oOf86VMU)
+
+▶ [Watch the Project Demonstration on YouTube](https://youtu.be/iv6oOf86VMU)
